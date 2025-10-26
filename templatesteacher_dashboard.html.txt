@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Teaching Assistant - Teacher Dashboard</title>
+    <style>
+        /* CSS sẽ được cung cấp đầy đủ */
+        body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .card { background: white; padding: 20px; margin: 10px 0; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .btn { padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏫 English Teaching Assistant</h1>
+        
+        <div class="card">
+            <h2>📤 Tạo bài tập mới</h2>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <input type="text" name="title" placeholder="Tiêu đề bài tập" required>
+                <input type="file" name="file" accept=".docx,.doc" required>
+                <button type="submit" class="btn">Tạo bài tập</button>
+            </form>
+            <div id="uploadResult"></div>
+        </div>
+
+        <div class="card">
+            <h2>📚 Bài tập đã tạo</h2>
+            <div id="exercisesList"></div>
+        </div>
+
+        <div class="card">
+            <h2>📊 Kết quả học sinh</h2>
+            <button onclick="exportResults()" class="btn">Xuất Excel</button>
+            <div id="resultsTable"></div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript sẽ được cung cấp đầy đủ
+        document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            
+            try {
+                const response = await fetch('/api/upload_exercise', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    alert('Tạo bài tập thành công! Link: ' + result.share_link);
+                }
+            } catch (error) {
+                alert('Lỗi: ' + error);
+            }
+        });
+    </script>
+</body>
+</html>

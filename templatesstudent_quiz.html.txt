@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Làm Bài Tập Tiếng Anh</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; }
+        .question { margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        button { background: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="loginSection">
+            <h2>Đăng nhập</h2>
+            <input type="text" id="studentName" placeholder="Tên học sinh">
+            <button onclick="login()">Bắt đầu làm bài</button>
+        </div>
+
+        <div id="quizSection" style="display: none;">
+            <h2 id="exerciseTitle"></h2>
+            <div id="questionsContainer"></div>
+            <button onclick="submitAnswers()">Nộp bài</button>
+        </div>
+
+        <div id="resultSection" style="display: none;">
+            <h2>Kết quả</h2>
+            <div id="scoreDisplay"></div>
+        </div>
+    </div>
+
+    <script>
+        async function login() {
+            const name = document.getElementById('studentName').value;
+            if (!name) return alert('Vui lòng nhập tên');
+            
+            // Lấy bài tập từ URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const exerciseId = urlParams.get('exercise');
+            
+            // Hiển thị bài tập
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('quizSection').style.display = 'block';
+        }
+        
+        async function submitAnswers() {
+            // Xử lý nộp bài
+            alert('Bài đã được nộp!');
+        }
+    </script>
+</body>
+</html>
